@@ -732,6 +732,9 @@ function fixBlock(blk, m) {
   }
   // kern all text (PowerPoint's default only kerns 12pt and above); letter-spaced runs stay unkerned
   out = out.replace(/<a:rPr (?![^>]*\bkern=)/g, '<a:rPr kern="100" ');
+  // pptxgenjs repeats <a:pPr> before every run; only the first one in a paragraph is allowed
+  // (PowerPoint repeats words at line ends when it meets the extra ones)
+  out = out.replace(/(<\/a:r>|<a:br>[\s\S]*?<\/a:br>|<a:br\/>)<a:pPr[^>]*?(?:\/>|>[\s\S]*?<\/a:pPr>)/g, '$1');
   return out;
 }
 
