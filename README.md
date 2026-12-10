@@ -8,6 +8,7 @@ An A4 landscape, three-column, single-sided leaflet for the SHC4037 *Sustainable
 | `Leaflet.png` | Preview image (2× resolution) for slides or sharing. |
 | `Leaflet@3x.png` | High-resolution image (3369 × 2382 px, about 290 dpi at A4). |
 | `Leaflet.pptx` | The same leaflet as an editable PowerPoint slide (A4 landscape). See below. |
+| `Biodiesel leaflet.pptx` | The same slide as a plain PowerPoint file: no speaker notes, shapes named the way PowerPoint names them. |
 | `Presenter-notes.md` | Introduction, walk-through script, Q&A bank, worked mass balance and sources. |
 | `leaflet.html` | The editable source (HTML/CSS with inline SVG graphics). |
 | `render.js` | Rebuilds the PDF and PNGs from `leaflet.html` and checks the layout. |
@@ -34,7 +35,7 @@ The body font is **Inter** (free, <https://rsms.me/inter/>). Install it before r
    - **Inter**: <https://rsms.me/inter/> (Regular and Bold).
    - **Bricolage Grotesque**: <https://fonts.google.com/specimen/Bricolage+Grotesque>. Install the fonts in the download's `static` folder. The one the slide uses is plain Bold (Windows lists it as *Bricolage Grotesque Bold*).
 2. **Drawings are groups.** The frying pan, pipeline, icons and molecule diagram are made of simple shapes. Click once to pick the whole drawing and again to pick one part, or open **Home › Arrange › Selection Pane** to see every part by name ("Pan handle", "Oil stream" and so on). To reshape a part, right-click it and choose **Edit Points**.
-3. **Headings are a little smaller than in the PDF.** PowerPoint can only use the standard width of Bricolage Grotesque, which is wider than the setting used in the leaflet.
+3. **Headings are a little smaller than in the PDF.** PowerPoint can only use the standard width of Bricolage Grotesque, which is wider than the setting used in the leaflet. Font sizes are rounded to the nearest half point, so a few lines break differently from the PDF.
 4. **Three paragraphs keep fixed line breaks** (the Whitechapel fatberg paragraph, the methanol caption and the sources line) so they break exactly as in the PDF. If you rewrite one, delete its line breaks and let PowerPoint wrap it.
 5. **Taking it to another computer** (a university PC, say): turn on **File › Options › Save › Embed fonts in the file** before saving. On a Mac it is **PowerPoint › Preferences › Save**.
 

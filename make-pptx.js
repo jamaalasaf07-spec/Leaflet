@@ -27,6 +27,7 @@ const JSZip = require(require.resolve('jszip', { paths: [require.resolve('pptxge
 
 const HTML = path.join(__dirname, 'leaflet.html');
 const OUT = path.join(__dirname, 'Leaflet.pptx');
+const PLAIN = path.join(__dirname, 'Biodiesel leaflet.pptx'); // the same slide, as an ordinary PowerPoint file
 const NOTES = path.join(__dirname, 'Presenter-notes.md');
 
 // PowerPoint can only use the standard width and optical size of Bricolage
@@ -84,6 +85,23 @@ function emulatePowerPoint({ HEADING_PX, NO_TRACKING, DRAWINGS, STEP_ICONS }) {
   for (const [sel, px] of Object.entries(HEADING_PX)) document.querySelectorAll(sel).forEach((e) => { e.style.fontSize = px + 'px'; });
   for (const sel of NO_TRACKING) document.querySelectorAll(`${sel}, ${sel} *`).forEach((e) => { e.style.letterSpacing = '0'; e.style.fontKerning = 'normal'; });
   document.querySelector('.title').style.lineHeight = '50px'; // keep the header's spacing
+  // Use sizes a person would pick in PowerPoint: font sizes and line spacing in half points,
+  // letter spacing in tenths. Every value is read first, so changing a parent changes nothing else.
+  const nice = (px, step) => (Math.round((px * 0.75) / step) * step) / 0.75;
+  const els = [...document.querySelectorAll('.page *')].filter((e) => !(e instanceof SVGElement) || e.tagName === 'text' || e.tagName === 'tspan');
+  const was = els.map((e) => { const cs = getComputedStyle(e); return { fs: parseFloat(cs.fontSize), lh: cs.lineHeight, ls: cs.letterSpacing }; });
+  els.forEach((e, i) => {
+    const { fs, lh, ls } = was[i];
+    if (e instanceof SVGElement) { // SVG text is scaled with its drawing: round the size it is drawn at
+      const m = e.getScreenCTM(); const k = Math.hypot(m.a, m.b);
+      e.style.fontSize = nice(fs * k, 0.5) / k + 'px';
+      return;
+    }
+    const size = nice(fs, 0.5);
+    e.style.fontSize = size + 'px';
+    if (lh !== 'normal') e.style.lineHeight = nice((parseFloat(lh) * size) / fs, 0.5) + 'px';
+    if (ls !== 'normal' && parseFloat(ls)) e.style.letterSpacing = nice((parseFloat(ls) * size) / fs, 0.1) + 'px';
+  });
   for (const [sel, name, parts] of DRAWINGS) {
     document.querySelectorAll(sel).forEach((e) => { e.dataset.pptxName = name; if (parts) e.dataset.pptxParts = parts.join('|'); });
   }
@@ -535,7 +553,7 @@ function extract() {
     const size = parseFloat(cs.fontSize) * s;
     const fill = paint(cs.fill, cs.fillOpacity, op) || { hex: '000000' };
     const st = { font, size, sup: false, bold: font === 'Bricolage Grotesque' || parseFloat(cs.fontWeight) >= 600, italic: false, color: fill.hex, spacing: 0, upper: false, nowrap: false };
-    const lh = Math.round(size * 1.25 * 100) / 100;
+    const lh = Math.round(size * 1.25 * 0.75 * 2) / 2 / 0.75; // in half points
     const met = METRICS[font];
     const top = by - ((lh - (met.a + met.d) * size) / 2 + met.a * size);
     const w = n.getComputedTextLength() * s * 1.15 + 6;
@@ -738,6 +756,73 @@ function fixBlock(blk, m) {
   return out;
 }
 
+// The same slide as an ordinary PowerPoint file: shapes numbered and named the way
+// PowerPoint names them, no speaker notes, and file properties like a new presentation's.
+async function plainCopy(src, dest) {
+  const zip = await JSZip.loadAsync(fs.readFileSync(src));
+  const files = {};
+  for (const [name, entry] of Object.entries(zip.files)) if (!entry.dir) files[name] = await entry.async('nodebuffer');
+  const get = (n) => files[n].toString('utf8');
+  const put = (n, s) => { files[n] = Buffer.from(s, 'utf8'); };
+
+  // no speaker notes
+  for (const n of Object.keys(files)) if (n.startsWith('ppt/notesSlides/')) delete files[n];
+  put('[Content_Types].xml', get('[Content_Types].xml').replace(/\s*<Override PartName="\/ppt\/notesSlides\/[^"]*"[^>]*\/>/g, ''));
+  let rels = get('ppt/slides/_rels/slide1.xml.rels').replace(/<Relationship [^>]*\/relationships\/notesSlide"[^>]*\/>/g, '');
+
+  // pictures named image1, image2, ...
+  const media = Object.keys(files).filter((n) => n.startsWith('ppt/media/')).sort();
+  media.forEach((old, i) => {
+    const nu = `image${i + 1}${path.extname(old)}`;
+    const data = files[old]; delete files[old]; files['ppt/media/' + nu] = data;
+    rels = rels.split('../media/' + path.basename(old) + '"').join('../media/' + nu + '"');
+  });
+  put('ppt/slides/_rels/slide1.xml.rels', rels);
+
+  // shapes numbered in order and named by kind ("TextBox 12", "Oval 40", "Group 7")
+  const KIND = { rect: 'Rectangle', roundRect: 'Rectangle: Rounded Corners', round2SameRect: 'Rectangle: Top Corners Rounded', ellipse: 'Oval', custGeom: 'Freeform: Shape' };
+  let slide = get('ppt/slides/slide1.xml');
+  let id = 1;
+  slide = slide.replace(/<p:(nvSpPr|nvPicPr|nvGrpSpPr)>(\s*)<p:cNvPr id="(\d+)" name="([^"]*)"/g, (m, nv, gap, oldId, oldName, at) => {
+    if (oldId === '1' && oldName === '') return m; // the slide's own shape tree
+    let kind = 'Group';
+    if (nv === 'nvPicPr') kind = 'Picture';
+    if (nv === 'nvSpPr') {
+      const rest = slide.slice(at, at + 4000);
+      if (/^[^]*?<p:cNvSpPr txBox="1"/.test(rest.slice(0, rest.indexOf('</p:nvSpPr>')))) kind = 'TextBox';
+      else { const g = /<a:(?:prstGeom prst="(\w+)"|(custGeom))/.exec(rest); kind = KIND[g && (g[1] || g[2])] || 'Shape'; }
+    }
+    id += 1;
+    return `<p:${nv}>${gap}<p:cNvPr id="${id}" name="${kind} ${id - 1}"`;
+  });
+  put('ppt/slides/slide1.xml', slide);
+  put('ppt/slideLayouts/slideLayout1.xml', get('ppt/slideLayouts/slideLayout1.xml').replace('<p:cSld name="DEFAULT">', '<p:cSld name="Blank">'));
+
+  // theme named as PowerPoint names it; custom colours and fonts as "Custom 1"
+  put('ppt/theme/theme1.xml', get('ppt/theme/theme1.xml')
+    .replace(/(<a:theme [^>]*name=")[^"]*"/, '$1Office Theme"')
+    .replace(/<a:(clrScheme|fontScheme) name="[^"]*"/g, '<a:$1 name="Custom 1"'));
+
+  // file properties: no author or generator, counts that match the slide
+  const core = get('docProps/core.xml');
+  const created = /<dcterms:created[^>]*>([^<]*)</.exec(core)[1];
+  put('docProps/core.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+    + `<dc:title>PowerPoint Presentation</dc:title><cp:revision>1</cp:revision><dcterms:created xsi:type="dcterms:W3CDTF">${created}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${created}</dcterms:modified></cp:coreProperties>`);
+  const paras = (slide.match(/<a:p>[^]*?<\/a:p>/g) || []).map((p) => (p.match(/<a:t>([^<]*)<\/a:t>/g) || []).map((t) => t.slice(5, -6)).join('')).filter((t) => t.trim());
+  const words = paras.reduce((n, p) => n + p.trim().split(/\s+/).length, 0);
+  const fonts = [...new Set([...(slide + get('ppt/slideMasters/slideMaster1.xml')).matchAll(/<a:latin typeface="([^"+][^"]*)"/g)].map((m) => m[1]))].sort();
+  const theme = /<a:theme [^>]*name="([^"]*)"/.exec(get('ppt/theme/theme1.xml'))[1];
+  const parts = [...fonts, theme, 'PowerPoint Presentation'].map((t) => `<vt:lpstr>${t}</vt:lpstr>`).join('');
+  put('docProps/app.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">'
+    + `<TotalTime>0</TotalTime><Words>${words}</Words><Application>Microsoft Office PowerPoint</Application><PresentationFormat>Custom</PresentationFormat><Paragraphs>${paras.length}</Paragraphs><Slides>1</Slides><Notes>0</Notes><HiddenSlides>0</HiddenSlides><MMClips>0</MMClips><ScaleCrop>false</ScaleCrop>`
+    + `<HeadingPairs><vt:vector size="6" baseType="variant"><vt:variant><vt:lpstr>Fonts Used</vt:lpstr></vt:variant><vt:variant><vt:i4>${fonts.length}</vt:i4></vt:variant><vt:variant><vt:lpstr>Theme</vt:lpstr></vt:variant><vt:variant><vt:i4>1</vt:i4></vt:variant><vt:variant><vt:lpstr>Slide Titles</vt:lpstr></vt:variant><vt:variant><vt:i4>1</vt:i4></vt:variant></vt:vector></HeadingPairs>`
+    + `<TitlesOfParts><vt:vector size="${fonts.length + 2}" baseType="lpstr">${parts}</vt:vector></TitlesOfParts><LinksUpToDate>false</LinksUpToDate><SharedDoc>false</SharedDoc><HyperlinksChanged>false</HyperlinksChanged><AppVersion>16.0000</AppVersion></Properties>`);
+
+  const out = new JSZip();
+  for (const [name, data] of Object.entries(files)) out.file(name, data, { createFolders: false });
+  fs.writeFileSync(dest, await out.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }));
+}
+
 function frameOf(blk) {
   const m = /<a:off x="(-?\d+)" y="(-?\d+)"\/><a:ext cx="(\d+)" cy="(\d+)"\/>/.exec(blk);
   return m ? m.slice(1).map(Number) : null;
@@ -832,4 +917,6 @@ async function postProcess(file, meta, groups) {
   await pres.writeFile({ fileName: OUT });
   await postProcess(OUT, meta, groups);
   console.log(`Wrote ${OUT} (${groups.length} grouped drawings)`);
+  await plainCopy(OUT, PLAIN);
+  console.log(`Wrote ${PLAIN}`);
 })().catch((e) => { console.error(e); process.exit(1); });
