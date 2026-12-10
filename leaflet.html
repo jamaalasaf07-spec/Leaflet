@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From Waste Cooking Oil to Biodiesel – outreach leaflet</title>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url('fonts/BricolageGrotesque-latin.woff2') format('woff2');font-weight:200 800;font-stretch:75% 100%;font-style:normal;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';src:url('fonts/BricolageGrotesque-latinext.woff2') format('woff2');font-weight:200 800;font-stretch:75% 100%;font-style:normal;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@page{size:297mm 210mm;margin:0}
+html,body{margin:0;padding:0;background:#FBF7EE}
+@media print{html,body{width:297mm;height:210mm;overflow:hidden}}
+
+/* ---------- page ---------- */
+.page{position:relative;width:1123px;height:794px;overflow:hidden;background:#FBF7EE;color:#1B2420;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:12px;line-height:1.36;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page p{margin:0}
+.page b{font-weight:700}
+.page sup{font-size:7.5px;line-height:0;vertical-align:super;color:#5B5550;font-weight:600;margin-left:1px}
+
+/* ---------- header ---------- */
+.pan{position:absolute;left:30px;top:20px;width:110px;height:106px}
+.head{position:absolute;left:152px;top:20px;width:937px;height:98px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.head-text{display:flex;flex-direction:column;gap:4px}
+.kicker{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9A5B00}
+.title{margin:0;font-family:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;font-weight:800;font-stretch:84%;font-size:50px;line-height:1;letter-spacing:-.012em;color:#1B2420;white-space:nowrap}
+.t-oil{color:#9A5B00}
+.t-fuel{color:#1F5A40}
+.tagline{font-size:14px;line-height:1.3;font-weight:500;color:#4A544E;margin-top:3px}
+.goals{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:6px}
+.goals-label{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4A544E;text-align:right;line-height:1.25}
+.goals-row{display:flex;gap:5px}
+.goal{width:27px;height:27px;border-radius:50%;background:#1F5A40;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;font-weight:800;font-size:13px;line-height:1}
+
+/* ---------- pipeline ---------- */
+.pipe{position:absolute;left:0;top:112px;width:1123px;height:48px}
+
+/* ---------- columns ---------- */
+.col{position:absolute;top:143px;width:333px;height:598px;display:flex;flex-direction:column;justify-content:space-between}
+.c1{left:34px}
+.c2{left:395px}
+.c3{left:756px}
+.colhead{display:flex;flex-direction:column;gap:4px}
+.colkick{font-size:10px;line-height:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-left:32px}
+.k1{color:#9A5B00}
+.k2{color:#6E5A1E}
+.k3{color:#1F5A40}
+.h2{margin:0;font-family:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;font-weight:800;font-stretch:88%;font-size:23px;line-height:1.02;letter-spacing:-.01em;color:#1B2420}
+.sec{display:flex;flex-direction:column;gap:6px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.h3{margin:0;font-family:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;font-weight:700;font-stretch:92%;font-size:15px;line-height:1.1;color:#1B2420}
+.sdg{flex:none;font-size:8.5px;font-weight:700;letter-spacing:.04em;color:#1F5A40;background:#DDEBE0;border-radius:999px;padding:3px 7px 3px 7px;line-height:1.1;white-space:nowrap}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.list-sm p{font-size:11.5px;line-height:1.32}
+.li{display:flex;gap:7px;align-items:flex-start}
+.dot{flex:none;width:6px;height:6px;border-radius:50%;background:#E9A21C;margin-top:5px}
+.dot-g{background:#2E8259}
+
+/* fork */
+.fork{display:flex;flex-direction:column;gap:0}
+.fork-lead{font-size:11.5px;font-weight:700;text-align:center;color:#1B2420}
+.fork-svg{display:block;width:333px;height:26px}
+.fork-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{border-radius:10px;padding:9px 10px 10px 10px;color:#FFFFFF;display:flex;flex-direction:column;gap:4px}
+.card-drain{background:#5E544C}
+.card-rec{background:#1F5A40}
+.card-top{display:flex;align-items:center;gap:6px}
+.card-title{font-family:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;font-weight:700;font-stretch:90%;font-size:14px;line-height:1.1}
+.card p{font-size:11px;line-height:1.33}
+
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tile{background:#F1E6D2;border-radius:8px;padding:7px 8px 8px 8px;display:flex;flex-direction:column;gap:2px}
+.tile-pre{font-size:9px;font-weight:700;color:#5B5550;line-height:1;text-transform:uppercase;letter-spacing:.06em}
+.tile-num{font-family:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;font-weight:800;font-stretch:88%;font-size:22px;line-height:1;color:#1B2420}
+.tile-lab{font-size:10px;line-height:1.25;color:#4A544E}
+
+/* did you know */
+.dyk{display:flex;gap:10px;align-items:center;background:#F2A516;border-radius:10px;padding:9px 12px 9px 10px;color:#1B2420}
+.dyk p{font-size:11.5px;line-height:1.33}
+.dyk-ico{flex:none;width:34px;height:34px;border-radius:50%;background:#FBF7EE;display:flex;align-items:center;justify-content:center}
+
+/* process steps */
+.steps{position:relative;display:flex;flex-direction:column;gap:8px}
+.spine{position:absolute;left:14px;top:14px;bottom:16px;width:4px;border-radius:2px;background:linear-gradient(#E9A21C 0%,#E9A21C 52%,#2E8259 68%,#2E8259 100%)}
+.step{position:relative;display:flex;gap:10px;align-items:flex-start}
+.ico{flex:none;width:32px;height:32px;border-radius:50%;background:#FBF7EE;border:3px solid #E9A21C;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#1B2420}
+.ico-g{border-color:#2E8259}
+.ico-out{background:#2E8259;border-color:#2E8259;color:#FFFFFF}
+.step-txt{display:flex;flex-direction:column;gap:1px;padding-top:1px}
+.step-name{font-family:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;font-weight:700;font-stretch:92%;font-size:14px;line-height:1.15;color:#1B2420}
+.step-name span{font-family:'Inter',Arial,sans-serif;font-weight:600;font-size:10px;color:#5B5550;letter-spacing:.02em;margin-left:4px}
+.step p{font-size:11.5px;line-height:1.32}
+
+/* boxes */
+.box{border-radius:12px;padding:10px 12px 10px 12px;display:flex;flex-direction:column;gap:5px}
+.box-sand{background:#F1E6D2}
+.box-mint{background:#E3EEE5}
+.box-forest{background:#1F5A40;color:#FFFFFF}
+.mol-svg{display:block;width:309px;height:100px}
+.caption{font-size:11px;line-height:1.33;color:#2F3833}
+
+
+/* charts */
+.chart-sub{font-size:10px;line-height:1.25;color:#4A544E}
+.bars{display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.bar-row{display:flex;align-items:center;gap:8px}
+.bar-lab{flex:none;width:118px;font-size:10.5px;line-height:1.15;color:#1B2420}
+.bar-lab-b{font-weight:700}
+.track{position:relative;flex:1;height:14px}
+.bar{position:absolute;left:0;top:0;height:14px;border-radius:0 4px 4px 0}
+.bar-val{position:absolute;top:0;font-size:10.5px;font-weight:700;line-height:14px;color:#1B2420}
+.callout{display:inline-flex;align-items:baseline;gap:4px}
+.note{font-size:9.5px;line-height:1.28;color:#4A544E}
+.div-row{display:flex;align-items:center;gap:6px}
+.div-lab{flex:none;width:126px;font-size:10.5px;line-height:1.15;color:#1B2420}
+.div-val{flex:none;width:34px;font-size:10.5px;font-weight:700;text-align:right;color:#1B2420;font-variant-numeric:tabular-nums}
+.div-track{position:relative;flex:1;height:13px}
+.zero{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:#1B2420}
+
+/* action */
+.act{display:flex;gap:12px;align-items:center}
+.act-main{flex:1;display:flex;flex-direction:column;gap:7px}
+.act-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.act-li{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;line-height:1.3}
+.num{flex:none;width:17px;height:17px;border-radius:50%;background:#F2A516;color:#1B2420;font-weight:800;font-size:10px;line-height:17px;text-align:center}
+.scan{color:#F7CD6B;font-weight:700;white-space:nowrap}
+.scan svg{vertical-align:-1px;margin-left:4px}
+.qr-tile{flex:none;width:96px;height:96px;background:#FFFFFF;border-radius:8px;display:flex;align-items:center;justify-content:center}
+
+/* footer */
+.foot{position:absolute;left:34px;top:748px;width:1055px;font-size:7.5px;line-height:1.32;color:#4A544E;border-top:1px solid #CFC6B6;padding-top:4px}
+.foot b{color:#1B2420}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ===== frying pan pouring oil into the pipeline ===== -->
+<svg class="pan" viewBox="0 0 110 106" aria-hidden="true">
+  <path d="M12.6 44 C 11.8 62, 16.6 80, 16.4 104 L 19.6 104 C 19.8 82, 15.8 62, 16.8 45.5 Z" fill="#E9A21C"/>
+  <circle cx="24.5" cy="66" r="2.4" fill="#E9A21C"/>
+  <circle cx="9.5" cy="80" r="1.7" fill="#E9A21C"/>
+  <g transform="rotate(-20 44 34)">
+    <rect x="72" y="28" width="33" height="7.5" rx="3.75" fill="#5B5550"/>
+    <circle cx="99.5" cy="31.75" r="1.6" fill="#FBF7EE"/>
+    <path d="M12 34 Q13 47 27 48.5 H61 Q75 47 76 34 Z" fill="#1F2622"/>
+    <ellipse cx="44" cy="34" rx="32" ry="11.5" fill="#3A413C"/>
+    <ellipse cx="44" cy="34.6" rx="27.5" ry="8.4" fill="#E9A21C"/>
+    <ellipse cx="36" cy="32.4" rx="9" ry="2.4" fill="#F7CD6B"/>
+  </g>
+</svg>
+
+<!-- ===== header ===== -->
+<div class="head">
+  <div class="head-text">
+    <div class="kicker">Sustainable technology in practice</div>
+    <h1 class="title">From <span class="t-oil">Waste Cooking Oil</span> to <span class="t-fuel">Biodiesel</span></h1>
+    <p class="tagline">What really happens to your leftover frying oil, and how chemistry turns it into fuel.</p>
+  </div>
+  <div class="goals">
+    <div class="goals-label">UN Sustainable<br>Development Goals</div>
+    <div class="goals-row">
+      <div class="goal">3</div><div class="goal">6</div><div class="goal">7</div><div class="goal">12</div><div class="goal">13</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== pipeline joining the three columns ===== -->
+<svg class="pipe" viewBox="0 112 1123 48" aria-hidden="true">
+  <defs>
+    <linearGradient id="pipeGrad" gradientUnits="userSpaceOnUse" x1="47" y1="0" x2="1066" y2="0">
+      <stop offset="0" stop-color="#E9A21C"/>
+      <stop offset=".37" stop-color="#E9A21C"/>
+      <stop offset=".66" stop-color="#2E8259"/>
+      <stop offset="1" stop-color="#2E8259"/>
+    </linearGradient>
+  </defs>
+  <line x1="47" y1="136" x2="1062" y2="136" stroke="url(#pipeGrad)" stroke-width="9" stroke-linecap="round"/>
+  <g fill="none" stroke="#FBF7EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+    <path d="M150 132.5 L154 136 L150 139.5"/><path d="M240 132.5 L244 136 L240 139.5"/><path d="M330 132.5 L334 136 L330 139.5"/>
+    <path d="M510 132.5 L514 136 L510 139.5"/><path d="M600 132.5 L604 136 L600 139.5"/><path d="M690 132.5 L694 136 L690 139.5"/>
+    <path d="M870 132.5 L874 136 L870 139.5"/><path d="M960 132.5 L964 136 L960 139.5"/>
+  </g>
+  <g font-family="'Bricolage Grotesque','Arial Narrow',Arial,sans-serif" font-weight="800" font-size="14" text-anchor="middle">
+    <circle cx="48" cy="136" r="13" fill="#FBF7EE" stroke="#E9A21C" stroke-width="4"/>
+    <text x="48" y="141" fill="#1B2420">1</text>
+    <circle cx="409" cy="136" r="13" fill="#FBF7EE" stroke="#E9A21C" stroke-width="4"/>
+    <text x="409" y="141" fill="#1B2420">2</text>
+    <circle cx="770" cy="136" r="13" fill="#FBF7EE" stroke="#2E8259" stroke-width="4"/>
+    <text x="770" y="141" fill="#1B2420">3</text>
+  </g>
+  <path d="M1078 121 C 1078 121, 1067 133, 1067 139.5 A 11 11 0 0 0 1089 139.5 C 1089 133, 1078 121, 1078 121 Z" fill="#2E8259"/>
+  <path d="M1073.5 141 A 5 5 0 0 0 1078 146" fill="none" stroke="#FBF7EE" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
+
+<!-- ===== COLUMN 1 : the problem ===== -->
+<div class="col c1">
+  <div class="colhead">
+    <div class="colkick k1">The problem</div>
+    <h2 class="h2">Where does your oil go?</h2>
+  </div>
+
+  <div class="fork">
+    <div class="fork-lead">One pan of used oil. Two possible fates.</div>
+    <svg class="fork-svg" viewBox="0 0 333 26" aria-hidden="true">
+      <path d="M166.5 2 V8 Q166.5 12 160 12 H92 Q81 12 81 19 V21" fill="none" stroke="#5E544C" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M76.5 19.5 L81 25 L85.5 19.5 Z" fill="#5E544C"/>
+      <path d="M166.5 2 V8 Q166.5 12 173 12 H241 Q252 12 252 19 V21" fill="none" stroke="#2E8259" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M247.5 19.5 L252 25 L256.5 19.5 Z" fill="#2E8259"/>
+    </svg>
+    <div class="fork-cards">
+      <div class="card card-drain">
+        <div class="card-top">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>
+          <span class="card-title">Down the sink</span>
+        </div>
+        <p>It cools, sets hard and binds with wet wipes into <b>fatbergs</b> that block sewers and flood homes.</p>
+      </div>
+      <div class="card card-rec">
+        <div class="card-top">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.4l2.9 2.9 5.6-5.8"/></svg>
+          <span class="card-title">Bottled &amp; recycled</span>
+        </div>
+        <p>It is collected, cleaned and made into <b>biodiesel</b>, cutting greenhouse gases by about 88%.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h3 class="h3">The fatberg problem</h3><span class="sdg">SDG 6 · Clean water</span></div>
+    <div class="stats">
+      <div class="tile"><div class="tile-num">300,000</div><div class="tile-lab">sewer blockages a year in the UK<sup>1</sup></div></div>
+      <div class="tile"><div class="tile-num">£200m</div><div class="tile-lab">a year to clear them (upper estimate)<sup>1</sup></div></div>
+      <div class="tile"><div class="tile-num">3,000</div><div class="tile-lab">homes flooded by blockages each year<sup>1</sup></div></div>
+    </div>
+    <p>London’s Whitechapel fatberg (2017) weighed <b>130 tonnes</b> and stretched <b>250 m</b>, longer than two football pitches. Part of it was sent to be made into biodiesel.<sup>2</sup></p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h3 class="h3">Why do we need biodiesel?</h3><span class="sdg">SDG 7 · Clean energy</span></div>
+    <ul class="list">
+      <li class="li"><span class="dot"></span><p><b>Transport is the UK’s biggest emitter:</b> 30% of greenhouse gases in 2024.<sup>3</sup> Most lorries and buses run on diesel.</p></li>
+      <li class="li"><span class="dot"></span><p><b>It’s renewable:</b> made from fats that plants and animals produced recently, not ancient fossil crude.</p></li>
+      <li class="li"><span class="dot"></span><p><b>Waste beats crops:</b> it doesn’t compete with food or need farmland, unlike palm oil, which is linked to rainforest loss.</p></li>
+    </ul>
+  </div>
+
+  <div class="dyk">
+    <div class="dyk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5v-15a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v15"/><path d="M3 20.5h12"/><path d="M6.5 8h5"/><path d="M13.5 10.5h1.5a2 2 0 0 1 2 2v3.5a1.5 1.5 0 0 0 3 0V8.5L17.5 6"/></svg></div>
+    <p><b>Did you know?</b> The <b>B7</b> label on UK diesel pumps means up to 7% of the fuel is biodiesel.<sup>4</sup></p>
+  </div>
+</div>
+
+<!-- ===== COLUMN 2 : the science ===== -->
+<div class="col c2">
+  <div class="colhead">
+    <div class="colkick k2">The science</div>
+    <h2 class="h2">From pan to pump in five steps</h2>
+  </div>
+
+  <div class="steps">
+    <div class="spine"></div>
+    <div class="step">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></div>
+      <div class="step-txt"><div class="step-name">1 Collect</div><p>Cafés, takeaways and recycling centres store used oil for licensed collectors.</p></div>
+    </div>
+    <div class="step">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h17l-6.5 7.5v5.5l-4 2.5v-8z"/></svg></div>
+      <div class="step-txt"><div class="step-name">2 Clean</div><p>Filter out food scraps; heat to drive off water.</p></div>
+    </div>
+    <div class="step">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h6"/><path d="M10 3.5v5.2l-5.3 9.1A1.8 1.8 0 0 0 6.3 20.5h11.4a1.8 1.8 0 0 0 1.6-2.7L14 8.7V3.5"/><path d="M7.5 15h9"/></svg></div>
+      <div class="step-txt"><div class="step-name">3 Pre-treat<span>ACID STEP</span></div><p>Frying creates <b>free fatty acids</b> (FFA). Above 0.5% they would make soap, so an acid catalyst turns them into biodiesel first.</p></div>
+    </div>
+    <div class="step">
+      <div class="ico ico-g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15"/><path d="M6.5 6.5v8.5a4.5 4.5 0 0 0 4.5 4.5h2a4.5 4.5 0 0 0 4.5-4.5V6.5"/><path d="M12 2.5v12"/><path d="M9.5 14.5h5"/></svg></div>
+      <div class="step-txt"><div class="step-name">4 React<span>TRANSESTERIFICATION</span></div><p>Oil + methanol + KOH catalyst, ~60 °C for 1 hour. Twice the methanol needed (6:1) pushes this reversible reaction to ~98%.</p></div>
+    </div>
+    <div class="step">
+      <div class="ico ico-g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h13"/><path d="M6.5 3.5v14a3 3 0 0 0 3 3h5a3 3 0 0 0 3-3v-14"/><path d="M6.5 12.5h11"/><path d="M9 16.5h6"/></svg></div>
+      <div class="step-txt"><div class="step-name">5 Separate &amp; polish</div><p>Heavier glycerol sinks and is drained; excess methanol is recovered and reused. Fuel is washed, dried and tested to the EN&nbsp;14214 standard.</p></div>
+    </div>
+    <div class="step">
+      <div class="ico ico-out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5v-15a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v15"/><path d="M3 20.5h12"/><path d="M6.5 8h5"/><path d="M13.5 10.5h1.5a2 2 0 0 1 2 2v3.5a1.5 1.5 0 0 0 3 0V8.5L17.5 6"/></svg></div>
+      <div class="step-txt"><div class="step-name">Biodiesel (FAME)</div><p>Used neat (B100) or blended with diesel (B7, B20).</p></div>
+    </div>
+  </div>
+
+  <div class="box box-sand">
+    <div class="sec-head"><h3 class="h3">What happens to the molecules?</h3><span class="sdg" style="background:#FBF7EE;color:#6E5A1E">per 100 kg oil</span></div>
+    <svg class="mol-svg" viewBox="0 0 309 100" role="img" aria-label="100 kilograms of fat (triglyceride) plus 11 kilograms of methanol gives 100 kilograms of biodiesel (three FAME molecules) plus 10 kilograms of glycerol">
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <line x1="10" y1="14" x2="10" y2="60" stroke="#5B5550" stroke-width="3"/>
+        <g fill="none" stroke="#C98A10" stroke-width="2.4">
+          <path d="M24 14 L31 10 L38 18 L45 10 L52 18 L59 10 L66 18 L73 10 L80 18 L87 12"/>
+          <path d="M24 37 L31 33 L38 41 L45 33 L52 41 L59 33 L66 41 L73 33 L80 41 L87 35"/>
+          <path d="M24 60 L31 56 L38 64 L45 56 L52 64 L59 56 L66 64 L73 56 L80 64 L87 58"/>
+        </g>
+        <g stroke="#5B5550" stroke-width="2"><line x1="10" y1="14" x2="20" y2="14"/><line x1="10" y1="37" x2="20" y2="37"/><line x1="10" y1="60" x2="20" y2="60"/></g>
+        <g fill="#5B5550"><circle cx="10" cy="14" r="5"/><circle cx="10" cy="37" r="5"/><circle cx="10" cy="60" r="5"/></g>
+        <g fill="#C0392B"><circle cx="21" cy="14" r="3.2"/><circle cx="21" cy="37" r="3.2"/><circle cx="21" cy="60" r="3.2"/></g>
+      </g>
+      <text x="104" y="42.5" font-family="'Bricolage Grotesque',Arial,sans-serif" font-weight="800" font-size="16" fill="#1B2420" text-anchor="middle">+</text>
+      <g fill="#3F6E9A"><rect x="114" y="8" width="24" height="12" rx="6"/><rect x="114" y="31" width="24" height="12" rx="6"/><rect x="114" y="54" width="24" height="12" rx="6"/></g>
+      <line x1="146" y1="37" x2="174" y2="37" stroke="#1B2420" stroke-width="2" stroke-linecap="round"/>
+      <path d="M172 32.5 L179 37 L172 41.5 Z" fill="#1B2420"/>
+      <text x="162" y="29" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="#4A544E" text-anchor="middle">catalyst</text>
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#2E8259" stroke-width="2.4">
+          <path d="M197 14 L204 10 L211 18 L218 10 L225 18 L232 10 L239 18 L246 10 L253 18 L260 12"/>
+          <path d="M197 37 L204 33 L211 41 L218 33 L225 41 L232 33 L239 41 L246 33 L253 41 L260 35"/>
+          <path d="M197 60 L204 56 L211 64 L218 56 L225 64 L232 56 L239 64 L246 56 L253 64 L260 58"/>
+        </g>
+        <g fill="#3F6E9A"><circle cx="187" cy="14" r="4.5"/><circle cx="187" cy="37" r="4.5"/><circle cx="187" cy="60" r="4.5"/></g>
+        <g fill="#C0392B"><circle cx="195" cy="14" r="3.2"/><circle cx="195" cy="37" r="3.2"/><circle cx="195" cy="60" r="3.2"/></g>
+      </g>
+      <text x="275" y="42.5" font-family="'Bricolage Grotesque',Arial,sans-serif" font-weight="800" font-size="16" fill="#1B2420" text-anchor="middle">+</text>
+      <line x1="294" y1="18" x2="294" y2="56" stroke="#5B5550" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#5B5550"><circle cx="294" cy="18" r="5"/><circle cx="294" cy="37" r="5"/><circle cx="294" cy="56" r="5"/></g>
+      <g font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="#1B2420" text-anchor="middle">
+        <text x="48" y="79">fat (triglyceride)</text>
+        <text x="126" y="79">3 methanol</text>
+        <text x="223" y="79">3 biodiesel (FAME)</text>
+        <text x="290" y="79">glycerol</text>
+      </g>
+      <g font-family="'Bricolage Grotesque',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#9A5B00" text-anchor="middle">
+        <text x="48" y="94">100 kg</text>
+        <text x="126" y="94">11 kg</text>
+        <text x="223" y="94">100 kg</text>
+        <text x="290" y="94">10 kg</text>
+      </g>
+    </svg>
+    <p class="caption">Methanol swaps in for the glycerol ‘spine’, freeing three thin, runny biodiesel molecules: raw oil is ~10× thicker than diesel. The glycerol goes into soaps and cosmetics.</p>
+  </div>
+</div>
+
+<!-- ===== COLUMN 3 : the impact ===== -->
+<div class="col c3">
+  <div class="colhead">
+    <div class="colkick k3">The impact</div>
+    <h2 class="h2">Is it really greener?</h2>
+  </div>
+
+  <div class="box box-mint">
+    <div class="sec-head"><h3 class="h3">Life-cycle greenhouse gases</h3><span class="sdg" style="background:#FBF7EE">SDG 13 · Climate</span></div>
+    <div class="chart-sub">Per unit of fuel energy, fossil diesel = 100<sup>5</sup></div>
+    <div class="bars">
+      <div class="bar-row"><div class="bar-lab">Fossil diesel</div><div class="track"><div class="bar" style="width:150px;background:#5B5550"></div><div class="bar-val" style="left:156px">100</div></div></div>
+      <div class="bar-row"><div class="bar-lab">Palm-oil biodiesel</div><div class="track"><div class="bar" style="width:100.5px;background:#A39C93"></div><div class="bar-val" style="left:106.5px">67</div></div></div>
+      <div class="bar-row"><div class="bar-lab">Rapeseed biodiesel</div><div class="track"><div class="bar" style="width:72px;background:#A39C93"></div><div class="bar-val" style="left:78px">48</div></div></div>
+      <div class="bar-row"><div class="bar-lab bar-lab-b">Waste-oil biodiesel</div><div class="track"><div class="bar" style="width:18px;background:#2E8259"></div><div class="bar-val" style="left:24px">12 <span style="font-weight:800;color:#1F5A40;margin-left:6px">88% lower</span></div></div></div>
+    </div>
+    <p class="note">EU RED II typical values; crop figures exclude land-use change.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h3 class="h3">Cleaner exhaust?</h3><span class="sdg">SDG 3 · Health</span></div>
+    <div class="chart-sub">Tailpipe emissions, 100% biodiesel vs fossil diesel<sup>6</sup></div>
+    <div class="bars">
+      <div class="div-row"><div class="div-lab">Soot (particulates)</div><div class="div-val">−47%</div><div class="div-track"><div class="bar" style="left:auto;right:19px;width:79px;height:13px;border-radius:4px 0 0 4px;background:#2E8259"></div><div class="zero" style="right:18px"></div></div></div>
+      <div class="div-row"><div class="div-lab">Carbon monoxide</div><div class="div-val">−48%</div><div class="div-track"><div class="bar" style="left:auto;right:19px;width:81px;height:13px;border-radius:4px 0 0 4px;background:#2E8259"></div><div class="zero" style="right:18px"></div></div></div>
+      <div class="div-row"><div class="div-lab">Unburnt hydrocarbons</div><div class="div-val">−67%</div><div class="div-track"><div class="bar" style="left:auto;right:19px;width:113px;height:13px;border-radius:4px 0 0 4px;background:#2E8259"></div><div class="zero" style="right:18px"></div></div></div>
+      <div class="div-row"><div class="div-lab">Nitrogen oxides (NOx)</div><div class="div-val">+10%</div><div class="div-track"><div class="bar" style="left:auto;right:2px;width:16px;height:13px;border-radius:0 4px 4px 0;background:#D9820B"></div><div class="zero" style="right:18px"></div></div></div>
+    </div>
+    <p class="note">Cleaner air overall, but slightly more NOx: a trade-off to manage.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h3 class="h3">The catch: not enough to go round</h3><span class="sdg">SDG 12</span></div>
+    <ul class="list list-sm">
+      <li class="li"><span class="dot dot-g"></span><p>In 2024, <b>81%</b> of UK biodiesel came from used cooking oil, yet only <b>7%</b> of UK renewable fuel was UK-sourced.<sup>7</sup></p></li>
+      <li class="li"><span class="dot dot-g"></span><p>China exported a record <b>2.95 million tonnes</b> of used oil in 2024.<sup>8</sup> It is hard to trace: some may be fresh palm oil.<sup>9</sup></p></li>
+      <li class="li"><span class="dot dot-g"></span><p><b>Planes want it too:</b> UK jet fuel must be 2% sustainable in 2025 and 22% by 2040, much of it from waste oils.<sup>10</sup></p></li>
+    </ul>
+  </div>
+
+  <div class="box box-forest">
+    <div class="act">
+      <div class="act-main">
+        <h3 class="h3" style="color:#FFFFFF">What can you do?</h3>
+        <ol class="act-list">
+          <li class="act-li"><span class="num">1</span><span>Never pour oil down the sink.</span></li>
+          <li class="act-li"><span class="num">2</span><span>Let it cool, then bottle it.</span></li>
+          <li class="act-li"><span class="num">3</span><span>Drop it at a recycling centre.<br><span class="scan">Scan to find your nearest<svg width="15" height="10" viewBox="0 0 15 10" aria-hidden="true"><path d="M1 5h11.5M9 1.5L12.8 5 9 8.5" fill="none" stroke="#F7CD6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></li>
+        </ol>
+      </div>
+      <div class="qr-tile"><svg width="76" height="76" viewBox="0 0 29 29" role="img" aria-label="QR code linking to recyclenow.com"><path stroke="#1B2420" d="M0 0.5h7m2 0h1m3 0h1m4 0h1m3 0h7m-29 1h1m5 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h2m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m1 0h1m1 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m4 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m4 0h1m3 0h1m3 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h3m5 0h1m1 0h1m-19 1h3m1 0h2m2 0h2m2 0h2m4 0h1m6 0h2m-28 1h1m1 0h2m1 0h1m1 0h1m5 0h3m1 0h3m1 0h2m1 0h3m1 0h1m-29 1h2m1 0h1m1 0h4m2 0h1m2 0h2m2 0h1m3 0h1m1 0h1m1 0h2m-28 1h2m1 0h1m1 0h1m1 0h5m1 0h1m5 0h2m2 0h1m4 0h1m-29 1h1m1 0h1m2 0h3m3 0h3m3 0h1m1 0h3m1 0h1m2 0h3m-29 1h2m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m1 0h2m2 0h2m1 0h2m1 0h1m-28 1h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h6m1 0h3m1 0h2m-29 1h1m2 0h3m1 0h1m1 0h2m5 0h7m1 0h2m2 0h1m-29 1h1m1 0h2m1 0h2m1 0h1m3 0h7m1 0h2m2 0h2m-24 1h1m1 0h2m1 0h1m2 0h1m5 0h1m3 0h1m2 0h1m-24 1h1m2 0h1m2 0h2m2 0h2m2 0h5m1 0h1m1 0h2m1 0h1m-22 1h1m3 0h5m1 0h1m2 0h1m1 0h1m1 0h2m1 0h5m-28 1h1m1 0h1m2 0h1m4 0h2m1 0h1m2 0h2m1 0h7m-19 1h2m2 0h2m2 0h1m1 0h3m3 0h2m1 0h2m-29 1h7m2 0h1m2 0h3m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m-28 1h1m5 0h1m1 0h1m1 0h7m1 0h1m1 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h9m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h4m4 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m-29 1h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m3 0h2m2 0h2m1 0h1m-28 1h7m3 0h2m3 0h1m2 0h6m3 0h1"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== sources ===== -->
+<div class="foot"><b>Sources:</b> 1 Water UK, <i>Fats block pipes</i> (2024) · 2 Thames Water &amp; Argent Energy (2017) · 3 DESNZ, <i>UK greenhouse gas emissions 2024: final figures</i> (2026) · 4 BS EN 590 &amp; BS EN 16942 · 5 EU Renewable Energy Directive 2018/2001 (RED II), Annex V · 6 US EPA, EPA420-P-02-001 (2002) · 7 DfT, <i>RTFO statistics 2024: final report</i> (2026) · 8 S&amp;P Global Commodity Insights (2025) · 9 Transport &amp; Environment (2025) · 10 DfT, <i>The SAF Mandate: an essential guide</i> (2025) · Chemistry: SHC4037 booklet, Section 9; Van Gerpen et al., NREL (2004).</div>
+
+</div>
+</body>
+</html>
